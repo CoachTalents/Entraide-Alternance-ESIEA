@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraide alternance ESIEA</title>
+<meta name="claude:search" content="Plateforme d'entraide alternance d'ESIEA Talents : on choisit d'abord son profil : en recherche, apprenti·e ou alumni. Les élèves ingénieurs en recherche d'alternance trouvent des alternant·es volontaires pour relire leur CV, partager leur expérience, témoigner, faire le lien avec leur entreprise ou les mentorer. Annuaire filtrable par campus, domaine et type d'aide, présenté comme un plan de métro, avec modèles de message et guides pour les volontaires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, school service: clear, warm, practical
+   IDEA a metro map: each kind of help is a line, volunteers are the trains
+   PICTURE a bold line through five coloured stations that filter the directory
+   COLOUR white ground, black ink, red / blue / amber / green lines + ink line; night #0e1116
+   TYPE Figtree 800 display + Figtree text
+   LAYOUT title band, metro line full width, filters + cards grid, then how-to columns; stacked under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111214,#eef0f3);--mut:light-dark(#5b6068,#a3a9b2);--line:light-dark(#e4e6ea,#262b33);--pan:light-dark(#f5f6f8,#161a21);--red:#e6261f;--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a;--blk:light-dark(#111214,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 10px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:6px solid var(--ink)}
+.top .wrap{max-width:1240px}
+.brand{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--red);display:inline-block}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+.lead{font-size:18px;color:var(--mut);max-width:60ch;margin-top:12px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig1{border-top:3px solid var(--ink);padding-top:8px}
+.fig1 b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <div class="brand"><i></i>ESIEA Talents · Ensemble, de l'école à l'emploi</div>
+      <h1>Entraide alternance&nbsp;: les apprenti·es et alumni de l'ESIEA t'aident à décrocher la tienne</h1>
+      <p class="lead">La plateforme qui met en relation les élèves qui cherchent une alternance et les apprenti·es et alumni de l'ESIEA prêt·es à les aider : relecture de CV, partage d'expérience, lien avec leur entreprise. Commence par choisir ton profil.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.choix{border-bottom:1px solid var(--line)}
+.choix h2{margin-bottom:16px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pk{display:flex;gap:16px;align-items:center;text-align:left;padding:20px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;min-height:96px;transition:border-color .2s}
+.pk i{flex:none;width:48px;height:48px;border-radius:50%;border:8px solid var(--c);background:var(--bg)}
+.pk b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.pk span{color:var(--mut);font-size:15px}
+.pk:hover{border-color:var(--c)}
+.pk[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.pk[aria-pressed=true] i{background:var(--c)}
+.chg{display:none;margin-top:14px;background:none;border:0;padding:0;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}
+body[data-profil] .chg{display:inline-block}
+body:not([data-profil]) [data-for]{display:none}
+body[data-profil=recherche] [data-for=apprenti],body[data-profil=apprenti] [data-for=recherche],body[data-profil=alumni] [data-for=recherche]{display:none}
+.only-al{display:none}body[data-profil=alumni] .only-al{display:inline}body[data-profil=alumni] .only-ap{display:none}
+@media(max-width:860px){.pick{grid-template-columns:1fr}}
+</style>
+<section class="band choix" id="choix">
+  <div class="wrap">
+    <h2>Tu es…</h2>
+    <div class="pick" role="group" aria-label="Choisis ton profil">
+      <button class="pk" type="button" data-profil="recherche" style="--c:var(--blue)" aria-pressed="false"><i></i><div><b>En recherche d'alternance</b><span>Trouve un·e apprenti·e ou alumni qui relit ton CV, partage son expérience ou fait le lien avec son entreprise.</span></div></button>
+      <button class="pk" type="button" data-profil="apprenti" style="--c:var(--grn)" aria-pressed="false"><i></i><div><b>Apprenti·e à l'ESIEA</b><span>Propose ton aide aux élèves qui cherchent, à ton rythme.</span></div></button>
+      <button class="pk" type="button" data-profil="alumni" style="--c:var(--red)" aria-pressed="false"><i></i><div><b>Alumni ESIEA</b><span>Diplômé·e de l'école, partage ton parcours et ouvre ton réseau aux élèves.</span></div></button>
+    </div>
+    <button class="chg" type="button" id="chg">Changer de profil</button>
+  </div>
+</section>
+
+<style>
+.metro{background:var(--pan)}
+.metro h2{margin-bottom:4px}
+.metro .hint{color:var(--mut);margin-bottom:22px}
+.track{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:start}
+.track::before{content:"";position:absolute;left:7%;right:7%;top:21px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ink) 0 8%,var(--grn) 8% 26%,var(--blue) 26% 44%,var(--amb) 44% 62%,var(--blk) 62% 80%,var(--red) 80% 92%,var(--ink) 92%)}
+.st{position:relative;background:none;border:0;padding:0 4px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px}
+.st .dot{width:52px;height:52px;border-radius:50%;background:var(--bg);border:7px solid var(--c);display:grid;place-items:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;transition:transform .2s}
+.st .nm{font-weight:700;font-size:15px;line-height:1.2}
+.st .sub{font-size:13px;color:var(--mut)}
+.st[aria-pressed=true] .dot{background:var(--c);color:#fff;transform:scale(1.12)}
+.st:hover .dot{transform:scale(1.08)}
+.term{cursor:default}
+.term .dot{width:30px;height:30px;margin-top:11px;border:6px solid var(--ink);background:var(--bg)}
+@media(max-width:700px){
+ .track{grid-template-columns:1fr;gap:6px}
+ .track::before{left:23px;right:auto;top:14px;bottom:14px;width:10px;height:auto;background:linear-gradient(180deg,var(--ink) 0 8%,var(--grn) 8% 26%,var(--blue) 26% 44%,var(--amb) 44% 62%,var(--blk) 62% 80%,var(--red) 80% 92%,var(--ink) 92%)}
+ .st{flex-direction:row;text-align:left;gap:14px;padding:2px 0}
+ .st .dot{flex:none}
+ .term .dot{margin:0 11px}
+}
+</style>
+<section class="band metro" id="lignes" data-for="recherche">
+  <div class="wrap">
+    <h2>Cinq lignes pour avancer dans ta recherche</h2>
+    <p class="hint">Touche une station pour n'afficher que les volontaires qui proposent cette aide.</p>
+    <div class="track" role="group" aria-label="Types d'aide">
+      <div class="st term"><span class="dot"></span><span class="nm">Tu cherches</span><span class="sub">ton alternance</span></div>
+      <button class="st" data-a="exp" style="--c:var(--grn)" aria-pressed="false"><span class="dot"></span><span class="nm">Partage d'expérience</span><span class="sub">20 min d'échange</span></button>
+      <button class="st" data-a="cv" style="--c:var(--blue)" aria-pressed="false"><span class="dot"></span><span class="nm">Relecture CV / lettre</span><span class="sub">retour écrit ou visio</span></button>
+      <button class="st" data-a="atelier" style="--c:var(--amb)" aria-pressed="false"><span class="dot"></span><span class="nm">Témoignage en atelier</span><span class="sub">petit groupe</span></button>
+      <button class="st" data-a="mentor" style="--c:var(--blk)" aria-pressed="false"><span class="dot"></span><span class="nm">Mentorat</span><span class="sub">quelques points jusqu'à juin</span></button>
+      <button class="st" data-a="lien" style="--c:var(--red)" aria-pressed="false"><span class="dot"></span><span class="nm">Lien avec l'entreprise</span><span class="sub">si elle recrute</span></button>
+      <div class="st term"><span class="dot"></span><span class="nm">Alternance signée</span><span class="sub">à toi de jouer</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dir .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:18px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.fld select{min-height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.reset{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:22px;background:none;font-weight:700;cursor:pointer}
+.count{margin-left:auto;font-weight:700;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.who{display:flex;gap:12px;align-items:center}.who>span{display:flex;flex-direction:column}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px}
+.code{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.tag{font-size:13px;color:var(--mut);white-space:nowrap}
+.meta{font-size:15px;line-height:1.45}
+.meta b{font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px 3px 8px;border-radius:14px;border:2px solid var(--c);display:inline-flex;align-items:center;gap:6px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.card .act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.btn[aria-pressed=true]{background:var(--grn);color:#fff}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mut);text-align:center}
+</style>
+<section class="band dir" id="annuaire" data-for="recherche">
+  <div class="wrap">
+    <h2>Les volontaires</h2>
+    <p style="color:var(--mut);max-width:70ch">Apprenti·es et alumni volontaires. Pour respecter leur choix, les profils sont anonymes par défaut : tu vois le statut, le campus, la promo, le domaine et l'aide proposée. Ajoute les profils qui t'intéressent à ta demande, ESIEA Talents fait la mise en relation. Les volontaires qui l'ont accepté affichent leur nom et leur LinkedIn.</p>
+    <div class="bar">
+      <label class="fld">Campus<select id="fCampus"><option value="">Tous</option><option>Laval</option><option>Ivry-sur-Seine</option></select></label>
+      <label class="fld">Domaine<select id="fDom"><option value="">Tous</option></select></label>
+      <label class="fld">Statut<select id="fSt"><option value="">Tous</option><option>Apprenti·e</option><option>Alumni</option></select></label>
+      <label class="fld">Entreprise située en<select id="fReg"><option value="">Toutes régions</option></select></label>
+      <button class="reset" id="reset" type="button">Tout afficher</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.ask{background:var(--pan)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 16px 52px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.sel{font-weight:700}
+textarea{width:100%;min-height:290px;font-size:15px;line-height:1.5;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+.mailrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.addr{font-weight:700;user-select:all}
+.ok{color:var(--grn);font-weight:700}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band ask" id="demande" data-for="recherche">
+  <div class="wrap cols">
+    <div>
+      <h2>Envoyer ta demande</h2>
+      <ol class="steps">
+        <li><b>Choisis un ou deux profils</b> avec « Ajouter à ma demande ». Vise l'aide dont tu as besoin maintenant, pas toutes à la fois.</li>
+        <li><b>Complète le message</b> à droite : ta cible (poste, domaine, rythme), ce que tu attends, ton CV en pièce jointe.</li>
+        <li><b>Envoie-le à ESIEA Talents</b> à l'adresse indiquée. Ta demande est transmise à l'alternant·e, qui te recontacte directement.</li>
+        <li><b>Après l'échange</b>, remercie la personne et donne des nouvelles quand tu signes : c'est ce qui fait vivre l'entraide.</li>
+      </ol>
+      <p>Tu préfères en parler d'abord ? <a href="https://calendly.com/raja-sakhi/20min">Réserve 20 minutes avec ta référente carrière</a>.</p>
+    </div>
+    <div>
+      <p class="sel" id="selTxt">Aucun profil ajouté pour l'instant.</p>
+      <label for="msg" style="font-size:14px;font-weight:600">Ton message (modifiable)</label>
+      <textarea id="msg"></textarea>
+      <div class="mailrow">
+        <button class="btn" id="copy" type="button">Copier le message</button>
+        <a class="btn ghost" id="mail" href="mailto:raja.sakhi@esiea.fr">Ouvrir ma messagerie</a>
+        <span id="copied" class="ok" hidden>Copié</span>
+      </div>
+      <p style="margin-top:10px;font-size:15px">Adresse : <span class="addr">raja.sakhi@esiea.fr</span> · objet : « Entraide alternance – demande de mise en relation »</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.rules .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rule{border-top:6px solid var(--c);padding-top:12px}
+.rule ul{margin:0;padding-left:18px}
+.rule li{margin-bottom:6px}
+@media(max-width:860px){.rules .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band rules" id="regles" data-for="recherche">
+  <div class="wrap">
+    <div class="rule" style="--c:var(--grn)">
+      <h3>Prépare ta demande</h3>
+      <ul><li>Un CV à jour, adapté à ta cible.</li><li>Une ou deux offres qui t'intéressent.</li><li>Deux ou trois questions précises plutôt que « tu peux m'aider ? ».</li></ul>
+    </div>
+    <div class="rule" style="--c:var(--blue)">
+      <h3>Respecte le temps des volontaires</h3>
+      <ul><li>Ils et elles sont en cours et en entreprise : compte 20 minutes par échange.</li><li>Une seule relance après une semaine sans réponse.</li><li>Préviens si tu annules un rendez-vous.</li></ul>
+    </div>
+    <div class="rule" style="--c:var(--red)">
+      <h3>Lien avec l'entreprise : la confiance d'abord</h3>
+      <ul><li>Un volontaire ne transmet que des candidatures relues et motivées.</li><li>Pas de recommandation sans échange préalable.</li><li>Si tu es retenu·e en entretien, dis-le-lui.</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.vol{border-top:6px solid var(--ink)}
+.vol .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-bottom:22px}
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tps{font-size:18px;font-weight:600;max-width:70ch;padding:14px 18px;border-left:6px solid var(--grn);background:var(--pan);border-radius:0 10px 10px 0;margin-bottom:18px}
+.gd{border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.gd p{margin:0;font-size:15.5px}
+.opts{list-style:none;padding:0;margin:0}
+.opts li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.vol .intro{grid-template-columns:1fr}}
+.insc{margin-top:28px;padding:clamp(18px,3vw,32px);border:2px solid var(--ink);border-radius:14px;background:var(--bg);max-width:860px}
+.insc h2{margin-bottom:4px}.hint2{color:var(--mut);font-size:15px}
+fieldset{border:0;border-top:1.5px solid var(--line);margin:18px 0 0;padding:14px 0 0;display:flex;flex-direction:column;gap:14px}
+legend{font-weight:800;font-size:18px;padding:0 8px 0 0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:block;font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;font-size:16px;font-weight:400;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.sm{font-weight:400;color:var(--mut);font-size:14px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;font-weight:400;margin-top:8px}.checks.col{flex-direction:column}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400;font-size:15px}
+.ck input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--grn)}
+.ck:has(input:checked){border-color:var(--grn);background:color-mix(in srgb,var(--grn) 8%,var(--bg))}
+.err{color:var(--red);font-weight:700}
+.insc>.btn{margin-top:18px}
+.done{margin-top:18px}.done textarea{width:100%;font-size:14px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--pan)}
+.al-only{display:none}.insc[data-st=Alumni] .al-only{display:inline}.insc[data-st=Alumni] .ap-only{display:none}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+
+</style>
+<section class="band vol" id="volontaires" data-for="apprenti">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h2><span class="only-ap">Apprenti·e</span><span class="only-al">Alumni</span> ? Rejoins l'entraide</h2>
+        <p>Il y a peu, tu étais à leur place. Ton expérience, même racontée en quelques minutes, peut redonner confiance à un·e élève qui cherche. Tu choisis l'aide que tu proposes, et tu peux dire non à une demande à tout moment, sans te justifier.</p>
+        <p><a href="#inscription"><b>Remplis le formulaire d'inscription</b></a> en bas de cette section : deux minutes suffisent. Tu choisis les aides que tu proposes et la façon dont tu apparais.</p>
+      </div>
+      <ul class="opts">
+        <li><b>1 · Profil visible</b> : prénom, nom, poste, entreprise et LinkedIn affichés, les élèves te contactent directement.</li>
+        <li><b>2 · Profil anonyme</b> : campus, promo, domaine et aide affichés, les demandes passent par ESIEA Talents.</li>
+      </ul>
+    </div>
+    <p class="tps">Ici, pas de cahier des charges : chacun·e donne le temps qu'il ou elle souhaite. Dix minutes pour un conseil, une heure pour un vrai échange, ou une pause quand ta mission ou tes cours te prennent : tout compte.</p>
+    <div class="guides">
+      <div class="gd" style="--c:var(--blue)"><h3>Relire un CV ou une lettre</h3><p>Tu jettes un œil neuf sur un CV, comme quelqu'un l'a peut-être fait pour toi. Par exemple : « ton titre ne dit pas quel poste tu cherches », « ce projet mérite d'être plus haut », « ajoute ton lien GitHub ».</p></div>
+      <div class="gd" style="--c:var(--grn)"><h3>Partager ton expérience</h3><p>Tu racontes simplement comment ça s'est passé pour toi. Par exemple : comment tu as trouvé ton entreprise, ce qui t'a aidé·e en entretien, ce que tu ferais autrement.</p></div>
+      <div class="gd" style="--c:var(--amb)"><h3>Témoigner en atelier</h3><p>Tu viens parler de ton quotidien d'apprenti·e à un petit groupe, sur place ou en visio, aux dates qui t'arrangent. Par exemple : une journée type, ta mission, ce qui t'a surpris·e.</p></div>
+      <div class="gd" style="--c:var(--blk)"><h3>Être mentor</h3><p>Tu suis un·e élève pendant sa recherche, à ton rythme. Par exemple : un message de temps en temps, un appel avant un entretien important, un avis quand il faut choisir entre deux offres.</p></div>
+      <div class="gd" style="--c:var(--red)"><h3>Faire le lien avec ton entreprise</h3><p>Si ton entreprise recrute, tu peux le signaler ou transmettre un profil que tu connais. Par exemple : partager une offre avec ESIEA Talents, ou glisser un CV à ton maître d'apprentissage avec l'accord de l'élève.</p></div>
+    </div>
+    <form class="insc" id="inscription" novalidate>
+      <h2>Formulaire d'inscription</h2>
+      <p class="hint2">Les champs marqués d'un astérisque sont obligatoires. Tu peux modifier ou retirer ton profil à tout moment.</p>
+      <fieldset><legend>Toi</legend>
+        <div class="row">
+          <label class="f">Prénom et nom *<input id="iNom" autocomplete="name" required></label>
+          <label class="f">Statut *<select id="iSt" required><option value="">Choisir</option><option>Apprenti·e</option><option>Alumni</option></select></label>
+        </div>
+        <div class="row">
+          <label class="f">Campus *<select id="iCampus" required><option value="">Choisir</option><option>Laval</option><option>Ivry-sur-Seine</option></select></label>
+          <label class="f"><span class="ap-only">Promo actuelle *</span><span class="al-only">Année de diplôme *</span><select id="iPromo" required></select></label>
+        </div>
+        <div class="row">
+          <label class="f">E-mail école<span class="ap-only"> *</span><input id="iMail" type="email" placeholder="prenom.nom@et.esiea.fr"></label>
+          <label class="f">E-mail personnel<span class="al-only"> *</span><span class="ap-only"> (conseillé en 5A)</span><input id="iPerso" type="email"></label>
+        </div>
+        <label class="f">Profil LinkedIn<input id="iLi" type="url" placeholder="https://www.linkedin.com/in/…"></label>
+      </fieldset>
+      <fieldset><legend>Ton entreprise</legend>
+        <div class="row">
+          <label class="f">Poste *<input id="iPoste" required placeholder="Apprenti ingénieur cybersécurité"></label>
+          <label class="f">Entreprise *<input id="iEnt" required></label>
+        </div>
+        <div class="row">
+          <label class="f">Ville *<input id="iVille" required></label>
+          <span></span>
+        </div>
+        <div class="f">Domaine de ta mission * <span class="sm">(plusieurs choix possibles)</span>
+          <div class="checks" id="iDom"></div></div>
+      </fieldset>
+      <fieldset><legend>Ton aide</legend>
+        <div class="f">Ce que tu proposes * <span class="sm">(à ton rythme, tu peux toujours dire non)</span>
+          <div class="checks" id="iAide"></div></div>
+        <div class="f">Comment veux-tu apparaître ? *
+          <div class="checks col">
+            <label class="ck"><input type="radio" name="iVis" value="1 · Profil visible"><span><b>Profil visible</b> : prénom, nom, poste, entreprise et LinkedIn affichés.</span></label>
+            <label class="ck"><input type="radio" name="iVis" value="2 · Profil anonyme"><span><b>Profil anonyme</b> : un surnom, ton statut, ton campus, ta promo, ton domaine et l'aide proposée.</span></label>
+          </div></div>
+        <label class="f">Un mot pour les élèves <span class="sm">(facultatif)</span><textarea id="iMot" rows="3" placeholder="Ex. : j'ai trouvé grâce à un salon, je peux en parler !"></textarea></label>
+        <label class="ck"><input type="checkbox" id="iOk"><span>J'accepte qu'ESIEA Talents utilise ces informations pour la plateforme d'entraide et me recontacte une fois par an pour les mettre à jour. *</span></label>
+      </fieldset>
+      <p class="err" id="iErr" hidden></p>
+      <button class="btn" type="submit">Valider mon inscription</button>
+      <div class="done" id="iDone" hidden>
+        <p><b>Dernière étape :</b> envoie ce récapitulatif à ESIEA Talents. Ton profil sera mis en ligne après réception.</p>
+        <textarea id="iRecap" rows="12" readonly></textarea>
+        <div class="mailrow">
+          <button class="btn" id="iCopy" type="button">Copier le récapitulatif</button>
+          <a class="btn ghost" id="iSend" href="mailto:raja.sakhi@esiea.fr">Ouvrir ma messagerie</a>
+          <span id="iCopied" class="ok" hidden>Copié</span>
+        </div>
+        <p style="margin-top:10px;font-size:15px">Adresse : <span class="addr">raja.sakhi@esiea.fr</span> · objet : « Je rejoins l'entraide alternance »</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between}
+footer a{color:var(--bg)}
+footer p{margin:0}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div><p style="font-weight:800;font-size:18px">ESIEA Talents</p><p>Ensemble, de l'école à l'emploi</p></div>
+    <div><p>Contact : <span class="addr">raja.sakhi@esiea.fr</span></p><p><a href="https://calendly.com/raja-sakhi/20min">Prendre rendez-vous (20 min)</a> · <a href="https://learning.esiea.fr/course/section.php?id=3757">Espace Moodle ESIEA Talents</a></p></div>
+    <div><p style="color:color-mix(in srgb,var(--bg) 70%,transparent)">Les profils n'affichent un nom que si la personne l'a accepté. Pour modifier ou retirer ton profil, écris à ESIEA Talents.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+/* Volontaires confirmés. vis: "anon" (par défaut) ou "public". Pour un profil public, ajouter nom, poste, entreprise, linkedin. */
+const V=[
+{c:'L-01',n:'Pipeline',campus:'Laval',promo:'3A FISA',dom:['DevOps / Cloud'],reg:'Grand Ouest',a:['cv'],vis:'anon'},
+{c:'L-02',n:'Pare-feu',campus:'Laval',promo:'5A FISA',dom:['Cybersécurité','Systèmes & Réseaux','IA & Data Science'],reg:'Auvergne-Rhône-Alpes',a:['exp','cv','mentor'],vis:'anon'},
+{c:'L-03',n:'Debug',campus:'Laval',promo:'5A FISA',dom:['Développement logiciel / Fullstack'],reg:'Grand Ouest',a:['exp'],vis:'anon'},
+{c:'L-04',n:'Commit',campus:'Laval',promo:'3A FISA',dom:['Développement logiciel / Fullstack'],reg:'Grand Ouest',a:['exp','cv','mentor'],vis:'anon'},
+{c:'L-05',n:'Refactor',campus:'Laval',promo:'4A FISA',dom:['Développement logiciel / Fullstack'],reg:'Auvergne-Rhône-Alpes',a:['exp','cv','mentor'],vis:'anon'},
+{c:'I-01',n:'Neurone',campus:'Ivry-sur-Seine',promo:'4A FISA',dom:['IA & Data Science'],reg:'Île-de-France',a:['exp','cv','lien','mentor'],vis:'anon'},
+{c:'I-02',n:'Dataviz',campus:'Ivry-sur-Seine',promo:'',dom:['IA & Data Science'],reg:'Île-de-France',a:['exp','cv','lien','atelier','mentor'],vis:'anon'},
+{c:'I-03',n:'Hologramme',campus:'Ivry-sur-Seine',promo:'4A FISA',dom:['IA & Data Science','Développement logiciel / Fullstack'],reg:'Île-de-France',a:['exp','cv','atelier','mentor'],vis:'anon'},
+{c:'I-04',n:'Algo',campus:'Ivry-sur-Seine',promo:'4A FISA',dom:['IA & Data Science'],reg:'Île-de-France',a:['exp','cv','atelier','mentor'],vis:'anon'},
+{c:'I-05',n:'Sprint',campus:'Ivry-sur-Seine',promo:'3A FISA',dom:['Développement logiciel / Fullstack'],reg:'Île-de-France',a:['exp','cv','lien'],vis:'anon'},
+{c:'I-06',n:'Cluster',campus:'Ivry-sur-Seine',promo:'4A FISA',dom:['IA & Data Science'],reg:'Île-de-France',a:['exp','cv','lien','atelier'],vis:'anon'},
+{c:'I-07',n:'Capteur',campus:'Ivry-sur-Seine',promo:'3A FISA',dom:['Systèmes embarqués & électronique','IA & Data Science'],reg:'Provence-Alpes-Côte d\'Azur',a:['exp','cv','atelier','mentor'],vis:'anon'},
+{c:'I-08',n:'Tensor',campus:'Ivry-sur-Seine',promo:'4A FISA',dom:['IA & Data Science'],reg:'Île-de-France',a:['exp','cv'],vis:'anon'}
+];
+const A={exp:['Partage d\'expérience','var(--grn)'],cv:['Relecture CV / lettre','var(--blue)'],atelier:['Témoignage en atelier','var(--amb)'],mentor:['Mentorat','var(--blk)'],lien:['Lien avec l\'entreprise','var(--red)']};
+const nm=v=>v.n+' · '+(v.campus.startsWith('Ivry')?'Ivry':'Laval');
+const AV=['var(--blue)','var(--red)','var(--grn)','#5b2bd9'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const st={a:'',campus:'',dom:'',reg:'',st:''};
+const picked=new Set();
+let edited=false;
+const cnt=k=>V.filter(v=>v.a.includes(k)).length;
+const uniq=f=>[...new Set(V.flatMap(f))].sort((x,y)=>x.localeCompare(y,'fr'));
+uniq(v=>v.dom).forEach(d=>$('fDom').add(new Option(d)));
+uniq(v=>[v.reg]).forEach(r=>$('fReg').add(new Option(r)));
+function render(){
+  const L=V.filter(v=>(!st.a||v.a.includes(st.a))&&(!st.campus||v.campus===st.campus)&&(!st.dom||v.dom.includes(st.dom))&&(!st.reg||v.reg===st.reg)&&(!st.st||(v.st||'Apprenti·e')===st.st));
+  $('count').textContent=L.length+(L.length>1?' profils':' profil');
+  $('grid').innerHTML=L.length?L.map(v=>{
+    const pub=v.vis==='public';
+    const who=pub?`<div class="meta"><b>${esc(v.nom)}</b><br>${esc(v.poste)} · ${esc(v.entreprise)}</div>`:'';
+    const li=pub&&/^https:\/\//.test(v.linkedin||'')?`<a class="btn ghost" href="${esc(v.linkedin)}">LinkedIn</a>`:'';
+    const on=picked.has(v.c);
+    return `<article class="card"><div class="hd"><span class="who"><i class="av" style="--c:${AV[V.indexOf(v)%AV.length]}">${esc(v.n[0])}</i><span><span class="code">${esc(nm(v))}</span><span class="tag">${pub?'Profil visible':'Profil anonyme'} · ${esc(v.c)}</span></span></span></div>${who}
+    <div class="meta">${v.st==='Alumni'?'<b>Alumni ESIEA</b>'+(v.promo?' · promo '+esc(v.promo):''):'Apprenti·e'+(v.promo?' en <b>'+esc(v.promo)+'</b>':'')} · campus ${esc(v.campus)}<br>Domaine : ${esc(v.dom.join(', '))}<br>Entreprise en ${esc(v.reg)}</div>
+    <div class="pills">${v.a.map(k=>`<span class="pill" style="--c:${A[k][1]}">${A[k][0]}</span>`).join('')}</div>
+    <div class="act"><button class="btn" type="button" data-p="${esc(v.c)}" aria-pressed="${on}">${on?'Ajouté à ma demande':'Ajouter à ma demande'}</button>${li}</div></article>`;
+  }).join(''):'<div class="empty">Aucun volontaire ne correspond à ces critères pour l\'instant. Élargis ta recherche ou écris à ESIEA Talents : de nouveaux profils arrivent régulièrement.</div>';
+}
+function msg(){
+  const codes=[...picked].map(c=>{const v=V.find(x=>x.c===c);return v?nm(v)+' ('+c+')':c});
+  $('selTxt').textContent=codes.length?'Profils ajoutés : '+codes.join(', '):'Aucun profil ajouté pour l\'instant.';
+  const aide=st.a?A[st.a][0]:'[relecture CV, partage d\'expérience, mentorat…]';
+  const t=`Bonjour,
+
+Je souhaite être mis·e en relation avec ${codes.length?(codes.length>1?'les profils ':'le profil ')+codes.join(', '):'[code du profil]'} de la plateforme Entraide alternance.
+
+Prénom et nom :
+Campus et promo :
+Alternance recherchée (poste, domaine, rythme, région) :
+Aide souhaitée : ${aide}
+Ce que j'ai déjà fait (candidatures, entretiens) :
+Mes questions :
+
+Mon CV est en pièce jointe.
+
+Merci !`;
+  if(edited)return;
+  $('msg').value=t;
+  $('mail').href='mailto:raja.sakhi@esiea.fr?subject='+encodeURIComponent('Entraide alternance – demande de mise en relation'+(codes.length?' ('+codes.join(', ')+')':''))+'&body='+encodeURIComponent(t);
+}
+document.querySelectorAll('.st[data-a]').forEach(b=>b.addEventListener('click',()=>{
+  st.a=st.a===b.dataset.a?'':b.dataset.a;
+  document.querySelectorAll('.st[data-a]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===st.a));
+  render();msg();
+}));
+[['fCampus','campus'],['fDom','dom'],['fReg','reg'],['fSt','st']].forEach(([id,k])=>$(id).addEventListener('change',e=>{st[k]=e.target.value;render()}));
+$('reset').addEventListener('click',()=>{Object.keys(st).forEach(k=>st[k]='');['fCampus','fDom','fReg','fSt'].forEach(id=>$(id).value='');document.querySelectorAll('.st[data-a]').forEach(x=>x.setAttribute('aria-pressed','false'));render();msg()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const c=b.dataset.p;picked.has(c)?picked.delete(c):picked.add(c);render();msg()});
+$('msg').addEventListener('input',()=>{edited=true;$('mail').href='mailto:raja.sakhi@esiea.fr?subject='+encodeURIComponent('Entraide alternance – demande de mise en relation')+'&body='+encodeURIComponent($('msg').value)});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copied').hidden=false;setTimeout(()=>{$('copied').hidden=true},2000)}catch{$('msg').select()}});
+function setProfil(p,scroll){
+  if(p)document.body.dataset.profil=p;else delete document.body.dataset.profil;
+  document.querySelectorAll('.pk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.profil===p));
+  if(scroll&&p)document.getElementById(p==='recherche'?'lignes':'volontaires').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.pk').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.profil);setProfil(b.dataset.profil,true)}));
+$('chg').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);setProfil('',false);$('choix').scrollIntoView({behavior:'smooth'})});
+const fromHash=()=>{const h=location.hash.slice(1);setProfil(['recherche','apprenti','alumni'].includes(h)?h:'',false)};
+window.addEventListener('hashchange',fromHash);fromHash();
+const DOMS=['Cybersécurité','IA & Data Science','Développement logiciel / Fullstack','Systèmes & Réseaux / Cloud','Systèmes embarqués & électronique','Réalité virtuelle et augmentée','Autre'];
+$('iDom').innerHTML=DOMS.map(d=>`<label class="ck"><input type="checkbox" value="${esc(d)}"><span>${esc(d)}</span></label>`).join('');
+$('iAide').innerHTML=Object.entries(A).map(([k,v])=>`<label class="ck"><input type="checkbox" value="${esc(v[0])}"><span>${esc(v[0])}</span></label>`).join('');
+const fillPromo=()=>{const al=$('iSt').value==='Alumni';const y=new Date().getFullYear();const o=al?Array.from({length:12},(_,i)=>String(y-i)):['3A FISA','4A FISA','5A FISA'];$('iPromo').innerHTML='<option value="">Choisir</option>'+o.map(x=>`<option>${x}</option>`).join('');$('inscription').dataset.st=$('iSt').value};
+$('iSt').addEventListener('change',fillPromo);fillPromo();
+const syncSt=()=>{const p=document.body.dataset.profil;if((p==='alumni'||p==='apprenti')&&!$('iSt').value){$('iSt').value=p==='alumni'?'Alumni':'Apprenti·e';fillPromo()}};
+document.querySelectorAll('.pk').forEach(b=>b.addEventListener('click',()=>setTimeout(syncSt,0)));
+$('inscription').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  const al=v('iSt')==='Alumni';
+  const dom=[...document.querySelectorAll('#iDom input:checked')].map(x=>x.value);
+  const aid=[...document.querySelectorAll('#iAide input:checked')].map(x=>x.value);
+  const vis=(document.querySelector('input[name=iVis]:checked')||{}).value||'';
+  const miss=[];
+  if(!v('iNom'))miss.push('prénom et nom');if(!v('iSt'))miss.push('statut');if(!v('iCampus'))miss.push('campus');if(!v('iPromo'))miss.push(al?'année de diplôme':'promo');
+  if(!al&&!v('iMail'))miss.push('e-mail école');if(al&&!v('iPerso'))miss.push('e-mail personnel');
+  if(!v('iPoste'))miss.push('poste');if(!v('iEnt'))miss.push('entreprise');if(!v('iVille'))miss.push('ville');
+  if(!dom.length)miss.push('domaine');if(!aid.length)miss.push('aide proposée');if(!vis)miss.push('visibilité');if(!$('iOk').checked)miss.push('accord');
+  const bad=[['iMail','e-mail école'],['iPerso','e-mail personnel']].filter(([id])=>v(id)&&!$(id).checkValidity()).map(x=>x[1]+' (format)');
+  if(v('iLi')&&!/^https:\/\//.test(v('iLi')))bad.push('LinkedIn (doit commencer par https://)');
+  const all=miss.concat(bad);
+  $('iErr').hidden=!all.length;$('iErr').textContent=all.length?'À compléter : '+all.join(', ')+'.':'';
+  if(all.length){$('iDone').hidden=true;return}
+  const t=`Bonjour,
+
+Je rejoins l'entraide alternance ESIEA Talents.
+
+Prénom et nom : ${v('iNom')}
+Statut : ${v('iSt')}
+Campus : ${v('iCampus')}
+${al?'Année de diplôme':'Promo'} : ${v('iPromo')}
+E-mail école : ${v('iMail')||'—'}
+E-mail personnel : ${v('iPerso')||'—'}
+LinkedIn : ${v('iLi')||'—'}
+
+Poste : ${v('iPoste')}
+Entreprise : ${v('iEnt')}
+Ville : ${v('iVille')}
+Domaine(s) : ${dom.join(', ')}
+
+Aide(s) proposée(s) : ${aid.join(', ')}
+Visibilité : ${vis}
+Un mot pour les élèves : ${v('iMot')||'—'}
+
+J'accepte qu'ESIEA Talents utilise ces informations pour la plateforme d'entraide et me recontacte une fois par an pour les mettre à jour.`;
+  $('iRecap').value=t;
+  $('iSend').href='mailto:raja.sakhi@esiea.fr?subject='+encodeURIComponent("Je rejoins l'entraide alternance")+'&body='+encodeURIComponent(t);
+  $('iDone').hidden=false;$('iDone').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('iCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('iRecap').value);$('iCopied').hidden=false;setTimeout(()=>{$('iCopied').hidden=true},2000)}catch{$('iRecap').select()}});
+syncSt();
+
+render();msg();
+}
+</script>
+</body>
+</html>
